@@ -1,2 +1,56 @@
-# starfallplain-updatelog
-An update repository of starfallplain server.
+# 星落平原更新日志
+
+这个仓库存放服务器的公开更新日志。`dist/` 下的聚合文件由 GitHub Actions 自动生成并回推，**不要手动编辑**。
+
+## 日志命名规范
+
+在 `logs/` 里新建 Markdown 文件，文件名格式：
+
+```text
+YYYY-MM-DD-X.md
+```
+
+- `YYYY-MM-DD`：更新日期。
+- `X`：当天第几次更新，从 1 开始；同一天多次更新依次递增（如 `2026-01-01-1.md`、`2026-01-01-2.md`）。
+- 不符合这个格式的文件会被聚合脚本忽略。
+
+正文第一行写一级标题作为日志标题：
+
+```markdown
+# 这次更新做了什么
+
+正文随便写，支持 Markdown。
+```
+
+没写一级标题时，标题会退成 `2026-01-01 第1更`。
+
+## 发布流程
+
+1. 在 `logs/` 新建 `YYYY-MM-DD-X.md`，写好内容。
+2. 提交并 push 到 `main`。
+3. 等 1～5 分钟，GitHub Actions 会重建 `dist/changelog.json` 和 `dist/manifest.json` 并回推。
+
+文档站每 5 分钟探测一次 `manifest.json`，发现哈希变化才会拉取新内容，所以不需要手动通知网站。
+
+## 本地调试
+
+仓库零依赖，只要 Node.js 18+：
+
+```bash
+node scripts/build-changelog.mjs
+```
+
+本地运行时 `manifest.json` 里的 `commit` 是空字符串；CI 里会写入真实的 `github.sha`。
+
+## Workflow permissions 设置（只需配置一次）
+
+如果 Actions 报 `Permission denied` 或 push 失败：
+
+1. 打开仓库 **Settings → Actions → General**。
+2. 找到 **Workflow permissions**，选 **Read and write permissions**。
+3. 保存后到 Actions 页面重跑失败的工作流。
+
+## 数据接口（公开，无需令牌）
+
+- 探测哈希：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/main/dist/manifest.json`
+- 拉取内容：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/{commit}/dist/changelog.json`
