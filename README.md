@@ -52,5 +52,5 @@ node scripts/build-changelog.mjs
 
 ## 数据接口（公开，无需令牌）
 
-- 探测哈希：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/dist/dist/manifest.json`
+- 探测哈希：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/refs/heads/dist/dist/manifest.json`（用 `refs/heads/` 可避开短分支名的 CDN 缓存）
 - 拉取内容：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/{commit}/dist/changelog.json`
