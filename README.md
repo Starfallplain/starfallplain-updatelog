@@ -1,6 +1,6 @@
 # 星落平原更新日志
 
-这个仓库存放服务器的公开更新日志。`dist/` 下的聚合文件由 GitHub Actions 自动生成并回推，**不要手动编辑**。
+这个仓库存放服务器的公开更新日志。`dist/` 下的聚合文件由 GitHub Actions 自动生成并回推到 **`dist` 分支**，**不要手动编辑**。`main` 只放源文件，禁止直接提交。
 
 ## 日志命名规范
 
@@ -28,7 +28,7 @@ YYYY-MM-DD-X.md
 
 1. 在 `logs/` 新建 `YYYY-MM-DD-X.md`，写好内容。
 2. 提交并 push 到 `main`。
-3. 等 1～5 分钟，GitHub Actions 会重建 `dist/changelog.json` 和 `dist/manifest.json` 并回推。
+3. 等 1～5 分钟，GitHub Actions 会重建 `dist/changelog.json` 和 `dist/manifest.json`，并推送到 `dist` 分支。
 
 文档站每 5 分钟探测一次 `manifest.json`，发现哈希变化才会拉取新内容，所以不需要手动通知网站。
 
@@ -52,5 +52,5 @@ node scripts/build-changelog.mjs
 
 ## 数据接口（公开，无需令牌）
 
-- 探测哈希：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/main/dist/manifest.json`
+- 探测哈希：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/dist/dist/manifest.json`
 - 拉取内容：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/{commit}/dist/changelog.json`

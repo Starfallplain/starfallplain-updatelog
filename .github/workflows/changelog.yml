@@ -28,14 +28,28 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
         run: node scripts/build-changelog.mjs
 
-      - name: Commit dist if changed
+      - name: Publish dist branch if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/
+
+          mkdir -p /tmp/changelog-dist
+          cp -R dist/. /tmp/changelog-dist/
+          rm -rf dist
+
+          if git ls-remote --exit-code --heads origin dist >/dev/null; then
+            git fetch origin dist
+            git checkout -B dist origin/dist
+          else
+            git checkout -B dist
+          fi
+
+          mkdir -p dist
+          cp -R /tmp/changelog-dist/. dist/
+          git add -A dist/
           if git diff --cached --quiet; then
             echo "dist/ 没有变化，跳过提交"
           else
             git commit -m "chore: rebuild changelog [skip ci]"
-            git push origin HEAD:main
+            git push origin HEAD:dist
           fi
