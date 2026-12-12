@@ -52,5 +52,6 @@ node scripts/build-changelog.mjs
 
 ## 数据接口（公开，无需令牌）
 
-- 探测哈希：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/refs/heads/dist/dist/manifest.json`（用 `refs/heads/` 可避开短分支名的 CDN 缓存）
+- 探测哈希（公开 API，无需令牌）：`https://api.github.com/repos/Starfallplain/starfallplain-updatelog/contents/dist/manifest.json?ref=dist`
+  - raw 分支地址 `https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/refs/heads/dist/dist/manifest.json` 会被 CDN 缓存较久，仅作为 API 失败时的兜底
 - 拉取内容：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/{commit}/dist/changelog.json`
