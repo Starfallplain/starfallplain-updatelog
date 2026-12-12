@@ -55,3 +55,15 @@ node scripts/build-changelog.mjs
 - 探测哈希（公开 API，无需令牌）：`https://api.github.com/repos/Starfallplain/starfallplain-updatelog/contents/dist/manifest.json?ref=dist`
   - raw 分支地址 `https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/refs/heads/dist/dist/manifest.json` 会被 CDN 缓存较久，仅作为 API 失败时的兜底
 - 拉取内容：`https://raw.githubusercontent.com/Starfallplain/starfallplain-updatelog/{commit}/dist/changelog.json`
+
+## 如何用 Agent 写日志
+
+仓库内置了一个 Agent Skill：`.claude/skills/write-updatelog/`（包含 `SKILL.md`、日志模板、写作规范和发布前校验脚本）。
+
+在这个仓库里打开支持 Skill 的 Agent，直接说：
+
+```text
+写一条更新日志：新增了 Dead 重生计时调整
+```
+
+Agent 会按规范完成命名、撰写、校验、提交和 push，全程无需额外提问（信息不足时会一次性问清）。本 Skill 只负责单条日志，不会改动 `scripts/`、工作流或 `dist/`。
