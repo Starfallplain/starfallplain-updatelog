@@ -169,7 +169,13 @@ if (asJson) {
   process.exit(0);
 }
 
-const fmtTime = (iso) => iso.replace('T', ' ').slice(0, 19);
+// 基准时间来自 git（带 +08:00），文件 mtime 存的是 UTC ISO，
+// 统一按运行环境本地时区显示，避免两者差 8 小时。
+const fmtTime = (iso) => {
+  const d = new Date(iso);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+};
 const line = '='.repeat(60);
 console.log(line);
 console.log('变更检测报告');
